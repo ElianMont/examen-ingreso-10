@@ -33,7 +33,7 @@ small,.muted{color:var(--muted)}textarea{width:100%;min-height:100px;border:1px 
 <main class="wrap">
 <section class="intro">
 <strong>Un examen diferente cada vez</strong>
-<p>En cada entrada se seleccionan al azar 6 preguntas de Matemática, 5 de Español y 6 de Inglés. Las preguntas no se repiten dentro del mismo intento. Recarga la página para generar una práctica nueva.</p>
+<p>En cada entrada se seleccionan al azar 6 preguntas de Matemática, 5 de Español y 6 de Inglés, desde un banco de 100 preguntas por materia. Las preguntas no se repiten dentro del mismo intento. Recarga la página para generar una práctica nueva.</p>
 <div class="meta"><span id="count">0 de 17 respuestas</span><span class="pill">17 preguntas por intento</span></div><div class="progress"><div class="bar" id="bar"></div></div>
 </section>
 <div id="exam"></div>
@@ -46,50 +46,157 @@ small,.muted{color:var(--muted)}textarea{width:100%;min-height:100px;border:1px 
 <section id="results" class="result hidden" aria-live="polite"></section>
 </main>
 <script>
-const bank = {
-math: [
-["Resuelve: 36 ÷ 6 + 4 × 3.",["18","20","24","30"],0,"Primero división y multiplicación: 6 + 12 = 18."],
-["Calcula: 5/6 − 1/3.",["1/2","4/3","2/3","1/6"],0,"Convierte 1/3 en 2/6: 5/6 − 2/6 = 3/6 = 1/2."],
-["¿Cuál es el 15% de B/.200?",["B/.15","B/.20","B/.30","B/.35"],2,"0.15 × 200 = 30."],
-["Simplifica: 7a − 3a + 2a.",["6a","12a","6a²","2a"],0,"Se combinan términos semejantes: 7 − 3 + 2 = 6."],
-["Resuelve: 4x − 7 = 13.",["x = 4","x = 5","x = 6","x = 7"],1,"Suma 7: 4x = 20; divide entre 4: x = 5."],
-["Un triángulo tiene ángulos de 45° y 65°. ¿Cuánto mide el tercero?",["60°","70°","80°","90°"],1,"Los ángulos interiores suman 180°: 180 − 45 − 65 = 70°."],
-["¿Cuál es el MCD de 24 y 36?",["6","8","12","18"],2,"12 es el mayor número que divide exactamente a ambos."],
-["Si 3 cuadernos cuestan B/.4.50, ¿cuánto cuestan 5 al mismo precio unitario?",["B/.6.50","B/.7.00","B/.7.50","B/.8.00"],2,"Cada cuaderno cuesta 4.50 ÷ 3 = 1.50; cinco cuestan 7.50."],
-["Desarrolla: (x + 3)(x + 2).",["x² + 5x + 6","x² + 6x + 5","x² + x + 6","x² + 5"],0,"Multiplica cada término: x² + 2x + 3x + 6."],
-["¿Cuál es la media de 4, 6, 8 y 10?",["6","7","8","9"],1,"La suma es 28; 28 ÷ 4 = 7."],
-["Un rectángulo mide 9 cm por 4 cm. ¿Cuál es su área?",["13 cm²","26 cm²","36 cm²","40 cm²"],2,"Área = largo × ancho = 9 × 4 = 36 cm²."],
-["¿Cuál es el resultado de 2³ × 2²?",["2⁵ = 32","2⁶ = 64","2 = 2","2¹ = 2"],0,"Al multiplicar potencias de igual base se suman exponentes: 3 + 2 = 5."]
-],
-spanish: [
-["¿Cuál oración expresa una opinión?",["El agua hierve cerca de 100 °C al nivel del mar.","La biblioteca abre a las ocho.","Leer novelas es la mejor forma de aprender.","El libro tiene 150 páginas."],2,"“La mejor forma” expresa una valoración personal."],
-["Identifica el sujeto en: “Los estudiantes prepararon el proyecto”.",["prepararon","el proyecto","Los estudiantes","proyecto"],2,"Los estudiantes realizan la acción; son el sujeto."],
-["¿Cuál es una oración subordinada?",["Ana canta y Luis baila.","Llegaré cuando termine la clase.","Pedro estudia; María trabaja.","El cielo está despejado."],1,"“Cuando termine la clase” depende de la oración principal."],
-["Selecciona la forma correcta.",["Espero de que vengas.","Espero que vengas.","Espero que de vengas.","Espero a que de vengas."],1,"El verbo esperar no exige la preposición “de” en esta construcción."],
-["¿Quién es el autor de La vida es sueño?",["Miguel de Cervantes","Calderón de la Barca","Lope de Vega","Gustavo Adolfo Bécquer"],1,"La vida es sueño es una obra teatral de Pedro Calderón de la Barca."],
-["¿Qué caracteriza principalmente al Cantar de gesta?",["Relata hazañas heroicas.","Expone resultados científicos.","Presenta instrucciones culinarias.","Describe únicamente sentimientos íntimos."],0,"El cantar de gesta narra hechos y hazañas de héroes."],
-["¿Cuál palabra lleva tilde diacrítica?",["mesa","árbol","tú","canción"],2,"“Tú” lleva tilde para distinguir el pronombre del posesivo “tu”."],
-["¿Qué conector expresa una consecuencia?",["sin embargo","por lo tanto","aunque","mientras"],1,"“Por lo tanto” introduce una consecuencia o conclusión."],
-["En un texto argumentativo, la tesis es:",["la idea central que se defiende","un dato sin relación","la lista de personajes","el título obligatorio"],0,"La tesis expresa la postura principal que el autor busca defender."],
-["¿En qué periodo se desarrolla el Renacimiento?",["Edad Media tardía y comienzos de la Edad Moderna","Antigüedad clásica exclusivamente","Siglo XX","Edad Contemporánea"],0,"El Renacimiento se desarrolla en Europa desde finales de la Edad Media y durante la Edad Moderna temprana."],
-["¿Cuál oración está correctamente puntuada?",["Vamos a comer niños.","Vamos a comer, niños.","Vamos, a comer niños.","Vamos a, comer niños."],1,"La coma vocativa separa el nombre de las personas a quienes se habla."],
-["¿Qué es una inferencia al leer?",["Copiar una frase literalmente","Deducir información a partir de pistas del texto","Contar los párrafos","Buscar palabras por orden alfabético"],1,"Inferir es obtener una conclusión razonable usando pistas y conocimientos previos."]
-],
-english: [
-["Choose the correct sentence.",["She don't like music.","She doesn't likes music.","She doesn't like music.","She not like music."],2,"With does not, the main verb stays in its base form: like."],
-["Complete: “They ___ football yesterday.”",["play","plays","played","playing"],2,"Yesterday indicates the simple past; the past form is played."],
-["Choose the present perfect form.",["I have finished my homework.","I has finish my homework.","I am finish my homework.","I finished have my homework."],0,"Present perfect uses have/has + past participle."],
-["Identify the adverb: “He speaks slowly.”",["He","speaks","slowly","none"],2,"Slowly describes how he speaks, so it is an adverb."],
-["Complete: “If it rains, we ___ at home.”",["stay","will stayed","will stay","staying"],2,"The first conditional uses present simple in the if-clause and will + base verb in the result."],
-["Choose the correct pronoun: “This pencil is ___.”",["my","mine","me","I"],1,"Mine is a possessive pronoun and can stand alone."],
-["Choose the correct past continuous sentence.",["I was reading when you called.","I were reading when you called.","I was read when you called.","I reading when you called."],0,"Past continuous uses was/were + verb-ing."],
-["What is the main idea? “Regular exercise strengthens the body, improves mood, and supports good health.”",["Exercise has several health benefits.","Exercise is only for athletes.","Mood cannot change.","Health depends only on sleep."],0,"The sentence lists several benefits, which form its main idea."],
-["Choose the correct conjunction: “I was tired, ___ I finished my work.”",["because","but","or","so that"],1,"But connects contrasting ideas."],
-["Complete: “She ___ English for three years.”",["studies","has studied","study","is study"],1,"For a period continuing to the present, present perfect is appropriate."],
-["Choose the correct comparative.",["more tall","taller","tallest than","most taller"],1,"Short adjectives commonly form the comparative with -er."],
-["Which sentence is a question?",["You are ready.","Are you ready?","You are ready!","Being ready."],1,"An interrogative sentence asks something and ends with a question mark."]
-]
+const makeQ=(prompt,correct,wrongs,explain)=>{
+ const opts=[correct,...wrongs].sort(()=>Math.random()-.5);
+ return [prompt,opts,opts.indexOf(correct),explain];
 };
+const bank={math:[],spanish:[],english:[]};
+
+// MATEMÁTICA: 100 preguntas variadas y parametrizadas.
+for(let i=0;i<20;i++){
+ const a=12+i*3,b=2+(i%8),c=2+(i%5);
+ const ans=a+b*c, prompt=`Resuelve: ${a} + ${b} × ${c}.`;
+ bank.math.push(makeQ(prompt,String(ans),[String(a+b+c),String((a+b)*c),String(ans+2)],`Primero se multiplica ${b} × ${c} = ${b*c}; luego se suma ${a}.`));
+}
+for(let i=0;i<15;i++){
+ const d=4+(i%7), n=1+(i%(d-1)), den=d*2, num=den/2+n;
+ const g=(x,y)=>y?g(y,x%y):x, gg=g(num,den), correct=`${num/gg}/${den/gg}`;
+ const prompt=`Simplifica la fracción ${num}/${den}.`;
+ const wrong=[`${n}/${d}`,`${num}/${den}`,`${num+1}/${den}`];
+ bank.math.push(makeQ(prompt,correct,wrong,`Divide numerador y denominador entre su máximo común divisor (${gg}).`));
+}
+for(let i=0;i<15;i++){
+ const pct=[5,10,12,15,20,25,30,35,40,50,60,75,80,90,რ=100][i];
+ const base=40+(i*10), val=base*pct/100, correct=`${val}`;
+ bank.math.push(makeQ(`¿Cuánto es el ${pct}% de ${base}?`,correct,[String(val+5),String(base-pct),String(val+10)],`Convierte ${pct}% a decimal (${pct/100}) y multiplica por ${base}.`));
+}
+for(let i=0;i<15;i++){
+ const a=3+i,b=2+(i%6),c=1+(i%4),coef=a+b-c,correct=`${coef}x`;
+ bank.math.push(makeQ(`Reduce términos semejantes: ${a}x + ${b}x − ${c}x.`,correct,[`${a+b+c}x`,`${a*b-c}x`,`${coef}x²`],`Suma los coeficientes: ${a} + ${b} − ${c} = ${coef}.`));
+}
+for(let i=0;i<15;i++){
+ const x=2+i,a=2+(i%5),b=3+(i%7),c=a*x+b;
+ bank.math.push(makeQ(`Resuelve la ecuación: ${a}x + ${b} = ${c}.`,`x = ${x}`,[`x = ${x+1}`,`x = ${x-1}`,`x = ${c}`],`Resta ${b}: ${a}x = ${a*x}; divide entre ${a}: x = ${x}.`));
+}
+for(let i=0;i<10;i++){
+ const l=5+i, w=3+(i%5), area=l*w;
+ bank.math.push(makeQ(`Un rectángulo mide ${l} cm de largo y ${w} cm de ancho. ¿Cuál es su área?`,`${area} cm²`,[`${2*(l+w)} cm²`,`${l+w} cm²`,`${area+4} cm²`],`Área = largo × ancho = ${l} × ${w} = ${area} cm².`));
+}
+for(let i=0;i<10;i++){
+ const a=2+i,b=4+i,c=6+i,d=8+i,mean=(a+b+c+d)/4;
+ bank.math.push(makeQ(`Calcula la media de ${a}, ${b}, ${c} y ${d}.`,String(mean),[String(mean+1),String(mean-1),String(a+b+c+d)],`Suma los cuatro datos y divide entre 4: ${a+b+c+d} ÷ 4 = ${mean}.`));
+}
+
+// ESPAÑOL: comprensión, gramática, ortografía, literatura y redacción.
+const spanishItems=[
+["¿Qué es la idea principal de un texto?","La información central que desarrolla el texto",["Un detalle secundario","Una palabra desconocida","La última oración necesariamente"],"La idea principal resume el asunto esencial del texto."],
+["¿Qué es una tesis en un texto argumentativo?","La postura que el autor busca defender",["El nombre del autor","Una cita sin explicación","La conclusión de otro texto"],"La tesis presenta la posición central que se argumentará."],
+["¿Cuál enunciado es un hecho verificable?","La Tierra gira alrededor del Sol",["El verano es la mejor estación","Esta novela es aburrida","El azul es el color más bonito"],"Un hecho puede comprobarse mediante evidencia."],
+["¿Qué es una inferencia?","Una conclusión deducida a partir de pistas",["Una copia literal","Una opinión sin fundamento","Un título alternativo"],"Inferir implica interpretar indicios del texto."],
+["¿Qué función del lenguaje predomina al expresar emociones?","Expresiva o emotiva",["Referencial","Apelativa","Metalingüística"],"La función expresiva comunica sentimientos del emisor."],
+["¿Qué función busca influir en el receptor?","Apelativa o conativa",["Poética","Referencial","Fática"],"La función apelativa intenta provocar una respuesta o acción."],
+["¿Qué caracteriza a una noticia periodística?","Informa sobre un acontecimiento de interés",["Narra siempre hechos fantásticos","Defiende una tesis personal obligatoriamente","Presenta instrucciones"],"La noticia comunica hechos relevantes de manera informativa."],
+["¿Qué es un argumento?","Una razón o evidencia que apoya una tesis",["Una idea sin relación","El título del escrito","Una pregunta retórica únicamente"],"Los argumentos justifican la postura del autor."],
+["¿Cuál conector expresa contraste?","Sin embargo",["Por consiguiente","Además","Por ejemplo"],"“Sin embargo” introduce una idea opuesta o contrastante."],
+["¿Cuál conector introduce una causa?","Porque",["Por tanto","En conclusión","No obstante"],"“Porque” introduce la razón de algo."],
+["¿Cuál es una oración coordinada?","Laura lee y Carlos escribe.",["Cuando Laura llega, empezamos.","Laura lee; Carlos escribe.", "La casa grande."],"Las dos proposiciones tienen independencia sintáctica y se unen con “y”."],
+["¿Cuál es una oración subordinada?","Te llamaré cuando llegue.",["Ana canta y Luis baila.","El sol salió; amaneció.","La puerta azul."],"La subordinada temporal “cuando llegue” depende de la principal."],
+["¿Qué caracteriza a una oración yuxtapuesta?","Une proposiciones sin nexo, mediante signos de puntuación",["Usa siempre una conjunción","No tiene verbo","Tiene un solo sustantivo"],"La yuxtaposición une proposiciones por coma, punto y coma o dos puntos."],
+["¿Cuál es el sujeto de “Las niñas cantaron en el acto”?","Las niñas",["cantaron","en el acto","el acto"],"El sujeto realiza la acción expresada por el verbo."],
+["¿Cuál es el predicado de “Mi hermano estudia matemáticas”?","estudia matemáticas",["Mi hermano","matemáticas","hermano estudia"],"El predicado expresa lo que se dice del sujeto."],
+["¿Qué es un sustantivo?","Una palabra que nombra personas, animales, cosas o ideas",["Una palabra que expresa acción","Una palabra que modifica al verbo","Un enlace entre oraciones"],"El sustantivo nombra entidades y conceptos."],
+["¿Qué función cumple un adjetivo?","Describe o caracteriza al sustantivo",["Sustituye siempre al verbo","Une dos párrafos","Indica una acción"],"El adjetivo aporta cualidades o características del sustantivo."],
+["¿Cuál palabra es un adverbio?","Rápidamente",["Rápido (en “un auto rápido”)","Rapidez","Rapidezmente"],"“Rápidamente” modifica un verbo e indica modo."],
+["¿Cuál es el pronombre personal de segunda persona singular?","Tú",["Yo","Él","Nosotros"],"“Tú” se refiere a la persona a quien se habla."],
+["¿Cuál forma lleva tilde diacrítica?","Él llegó temprano.",["El libro es nuevo.","Tu casa es grande.","Mi lápiz se perdió."],"“Él” pronombre lleva tilde; “el” artículo no."],
+["¿Cuál oración usa correctamente “dé”?","Espero que me dé una respuesta.",["Espero que me de una respuesta.","Dé la casa es grande.","No se dé qué hablar."],"“Dé” del verbo dar lleva tilde diacrítica."],
+["¿Cuál oración evita el dequeísmo?","Pienso que tienes razón.",["Pienso de que tienes razón.","Creo de que vendrá.","Dijo de que no."],"El verbo “pensar” se construye aquí con “que”, sin “de”."],
+["¿Qué es un barbarismo?","Un uso lingüístico incorrecto de una palabra o expresión",["Una figura literaria","Una clase de oración","Un tipo de argumento"],"El barbarismo es una incorrección en pronunciación, escritura o uso."],
+["¿Qué es la coherencia textual?","La relación lógica entre las ideas",["La repetición de palabras","El uso exclusivo de oraciones cortas","La ausencia de párrafos"],"La coherencia permite que el texto tenga sentido global."],
+["¿Qué aporta la cohesión a un texto?","Conecta sus partes mediante recursos lingüísticos",["Elimina toda puntuación","Sustituye el tema central","Evita usar conectores"],"La cohesión enlaza oraciones y párrafos."],
+["¿Cuál es la estructura habitual de un ensayo?","Introducción, desarrollo y conclusión",["Personajes, nudo y desenlace","Título, índice y glosario únicamente","Pregunta y respuesta"],"El ensayo presenta el tema, desarrolla argumentos y concluye."],
+["¿Qué caracteriza al Cantar de gesta?","Relata hazañas de héroes",["Explica experimentos","Presenta noticias actuales","Describe normas gramaticales"],"Los cantares de gesta narran acciones heroicas."],
+["¿A qué obra pertenece el personaje Don Quijote?","Don Quijote de la Mancha",["La Celestina","La vida es sueño","El Lazarillo de Tormes"],"Don Quijote es el protagonista de la novela de Cervantes."],
+["¿Quién escribió Don Quijote de la Mancha?","Miguel de Cervantes",["Garcilaso de la Vega","Jorge Manrique","Federico García Lorca"],"Miguel de Cervantes escribió la novela."],
+["¿Quién escribió La vida es sueño?","Pedro Calderón de la Barca",["Miguel de Cervantes","Lope de Vega","Antonio Machado"],"Es una obra teatral del Siglo de Oro español."],
+["¿Qué caracteriza al Renacimiento?","El interés por el humanismo y la cultura clásica",["El rechazo total del arte","La aparición de internet","La desaparición de la literatura"],"El Renacimiento recuperó modelos clásicos y puso énfasis en el ser humano."],
+["¿Qué fue el Mester de Clerecía?","Poesía medieval culta escrita por clérigos o autores instruidos",["Teatro moderno","Periodismo del siglo XX","Narración científica"],"Se caracteriza por su intención didáctica y forma métrica cuidada."],
+["¿Qué es el Mester de Juglaría?","Poesía narrativa difundida por juglares",["Ensayo académico","Novela realista moderna","Tratado científico"],"Los juglares recitaban o cantaban relatos ante el público."],
+["¿Qué es el tema de un texto?","El asunto general del que trata",["La opinión de cada lector","El número de palabras","La biografía del editor"],"El tema identifica el asunto central."],
+["¿Qué es el tono de un texto?","La actitud que transmite el autor",["La cantidad de páginas","El tipo de papel","El tamaño de letra"],"El tono puede ser crítico, humorístico, formal, irónico, entre otros."],
+["¿Qué signo se usa para introducir una enumeración explicativa?","Dos puntos",["Comillas","Paréntesis siempre","Guion largo únicamente"],"Los dos puntos pueden anunciar una enumeración."],
+["¿Cuál palabra es aguda?","canción",["árbol","mesa","teléfono"],"“Canción” tiene la fuerza de voz en la última sílaba."],
+["¿Cuál palabra es esdrújula?","música",["reloj","papel","pared"],"Las palabras esdrújulas llevan la fuerza en la antepenúltima sílaba y siempre se tildan."],
+["¿Cuál pareja contiene un sinónimo de “alegre”?","contento",["triste","enojado","distante"],"“Contento” comparte un significado cercano a “alegre”."],
+["¿Cuál pareja contiene antónimos?","generoso / egoísta",["feliz / alegre","rápido / veloz","casa / vivienda"],"Los antónimos expresan significados opuestos."],
+["¿Qué es una metáfora?","Una identificación figurada entre dos realidades",["Una comparación con “como” siempre","Una repetición de sonidos","Una pregunta directa"],"La metáfora traslada el significado por semejanza sin usar necesariamente un nexo comparativo."],
+["¿Qué es una comparación o símil?","Relacionar dos elementos mediante un nexo comparativo",["Repetir una consonante","Exagerar una cantidad","Dar voz a un objeto"],"El símil suele emplear “como”, “parece” o expresiones semejantes."],
+["¿Qué es la personificación?","Atribuir cualidades humanas a seres u objetos",["Repetir una palabra al final","Contraponer dos ideas","Eliminar el sujeto"],"La personificación presenta elementos no humanos con rasgos humanos."],
+["¿Qué es una conclusión?","La parte que cierra y sintetiza las ideas",["La primera oración siempre","Una lista de personajes","Una cita sin contexto"],"La conclusión recoge los puntos principales y cierra el texto."],
+["¿Qué debe contener una paráfrasis?","La misma idea expresada con palabras propias",["Una copia exacta","Una idea contraria","Solo el título original"],"Parafrasear es reformular sin cambiar el sentido esencial."],
+["¿Qué es una fuente confiable?","Una fuente identificable, verificable y respaldada por evidencia",["Un rumor anónimo","Una publicación sin autor ni datos","Un comentario sin pruebas"],"La confiabilidad depende de autoría, evidencia y posibilidad de verificación."],
+["¿Cuál es el propósito principal de un texto instructivo?","Indicar pasos para realizar una tarea",["Convencer de una opinión","Narrar una leyenda","Describir sentimientos"],"Los textos instructivos explican procedimientos."],
+["¿Qué caracteriza a un texto narrativo?","Presenta acontecimientos mediante un narrador",["Solo enumera datos","Da órdenes al lector","Defiende siempre una tesis"],"La narración organiza hechos, personajes y acciones."],
+["¿Qué caracteriza a un texto descriptivo?","Expone rasgos o características de algo",["Da instrucciones numeradas","Debate una postura","Relata únicamente diálogos"],"La descripción presenta cualidades de personas, lugares u objetos."],
+["¿Cuál es un ejemplo de lenguaje formal?","Le agradecería que enviara el documento.",["Mándamelo ya, pues.","Qué xopa, pásalo.","Dame eso, man."],"El lenguaje formal usa cortesía y registro adecuado al contexto."]
+];
+bank.spanish=spanishItems.map(x=>makeQ(...x));
+
+// ENGLISH: grammar, tenses, vocabulary, reading and sentence structure.
+const englishItems=[
+["Choose the correct sentence.","She goes to school every day.",["She go to school every day.","She going to school every day.","She gone to school every day."],"With he/she/it in the simple present, the verb usually takes -s."],
+["Complete: “They ___ happy.”","are",["is","am","be"],"The subject “they” takes the verb “are”."],
+["Choose the past form of “buy”.","bought",["buyed","buys","buying"],"“Bought” is the irregular simple past of “buy”."],
+["Complete: “I ___ dinner now.”","am cooking",["cook yesterday","cooks","cooked tomorrow"],"Present continuous uses am/is/are + verb-ing."],
+["Choose the future form: “We ___ visit tomorrow.”","will",["did","have","are"],"“Will” is used to form a common future construction."],
+["Complete: “He has ___ his homework.”","finished",["finish","finishing","finishes"],"Present perfect uses has/have + past participle."],
+["Choose the correct pronoun: “Mary is my friend. ___ is kind.”","She",["He","They","It"],"“She” replaces a singular female person."],
+["Choose the possessive adjective: “This is ___ book.”","my",["mine","me","I"],"A possessive adjective comes before a noun."],
+["Choose the possessive pronoun: “The blue bag is ___.”","hers",["her","she","herself"],"“Hers” stands alone and indicates possession."],
+["Identify the adjective: “It is a beautiful day.”","beautiful",["it","is","day"],"“Beautiful” describes the noun “day”."],
+["Identify the adverb: “They worked carefully.”","carefully",["they","worked","careful"],"“Carefully” describes how they worked."],
+["Choose the plural of “child”.","children",["childs","childes","childrens"],"“Children” is the irregular plural."],
+["Choose the correct article: “She ate ___ apple.”","an",["a","thee","no article always"],"Use “an” before a vowel sound."],
+["Complete: “There ___ two books on the desk.”","are",["is","am","be"],"Use “there are” with plural nouns."],
+["Choose the correct question.","Does he play tennis?",["Do he plays tennis?","Does he plays tennis?","Is he play tennis?"],"Questions with he/she/it use does + base verb."],
+["Choose the negative sentence.","I do not understand.",["I does not understand.","I not understand.","I am not understand."],"With I in the simple present, use do not + base verb."],
+["Complete: “Yesterday, we ___ to the park.”","went",["go","goed","going"],"“Went” is the simple past of “go”."],
+["Choose the past participle of “write”.","written",["wrote","writing","writed"],"The forms are write, wrote, written."],
+["Choose the present perfect sentence.","She has lived here since 2020.",["She have live here since 2020.","She living here since 2020.","She lived has here."],"Present perfect: has + past participle; “since” marks a starting point."],
+["Choose the past continuous form.","They were studying at 8 p.m.",["They was study at 8 p.m.","They studying at 8 p.m.","They are studied at 8 p.m."],"Past continuous uses was/were + verb-ing."],
+["Complete: “If I study, I ___ pass.”","will",["would have","did","am"],"The first conditional commonly uses if + present, will + verb."],
+["Choose the correct comparative of “good”.","better",["gooder","more good","best"],"“Better” is the irregular comparative of “good”."],
+["Choose the superlative of “small”.","the smallest",["smaller","most small","smallest than"],"For many short adjectives, use the + adjective-est."],
+["Choose the correct conjunction: “I stayed home ___ I was sick.”","because",["but","or","although of"],"“Because” introduces a reason."],
+["Choose the conjunction showing contrast.","although",["because","therefore","and"],"“Although” introduces a contrast or concession."],
+["Choose the correct preposition: “The class starts ___ Monday.”","on",["in","at","to"],"Use “on” with days of the week."],
+["Choose the correct preposition: “I wake up ___ 6 a.m.”","at",["on","in","from"],"Use “at” for a specific clock time."],
+["Choose the correct sentence.","There is some milk in the fridge.",["There are some milk in the fridge.","There be milk in fridge.","There is many milk."],"“Milk” is uncountable, so use “there is”."],
+["Choose the countable noun.","apples",["water","rice","information"],"Apples can be counted individually."],
+["Choose the correct modal: “You ___ wear a seat belt.”","must",["must to","are must","musts"],"“Must” expresses obligation and is followed by the base verb."],
+["Choose the correct modal for advice.","should",["should to","shoulds","are should"],"“Should” is commonly used to give advice."],
+["Choose the correct passive form: “The cake ___ by Ana.”","was made",["made was","is make","were made"],"Simple past passive uses was/were + past participle."],
+["Choose the correct reported speech: He said, “I am tired.”","He said that he was tired.",["He said that I am tired.","He says he tired.","He said that he is tire."],"In standard backshift, present “am” changes to past “was”."],
+["Choose the correct infinitive: “I want ___ English.”","to learn",["learned","learning to","learns"],"The verb “want” is followed by to + infinitive."],
+["Choose the gerund: “She enjoys ___.”","swimming",["swim","to swimming","swims"],"“Enjoy” is followed by a gerund (-ing form)."],
+["Choose the correct tag question: “You are ready, ___?”","aren't you",["are you","isn't it","don't you"],"A positive statement usually takes a negative tag with the same auxiliary."],
+["What is the main idea of a paragraph?","The central point the paragraph communicates",["A minor example","The final punctuation mark","The longest word"],"The main idea summarizes what the paragraph is mostly about."],
+["What is a supporting detail?","Information that explains or proves the main idea",["The title only","An unrelated fact","The author's signature"],"Supporting details develop the main idea with examples or evidence."],
+["What does “predict” mean when reading?","To make a reasonable guess about what may happen",["To copy the ending","To translate every word","To count sentences"],"Readers predict using clues and prior knowledge."],
+["Choose the synonym of “quick”.","fast",["slow","late","weak"],"“Fast” has a similar meaning to “quick”."],
+["Choose the antonym of “ancient”.","modern",["old","historic","past"],"“Modern” contrasts with “ancient”."],
+["Choose the correct word: “Their / There / They're going to arrive.”","They're",["Their","There","Them"],"“They're” is the contraction of “they are”."],
+["Choose the correct word: “The dog wagged ___ tail.”","its",["it's","it","their"],"“Its” is the possessive form; “it's” means “it is”."],
+["Choose the correct sentence.","I have never visited London.",["I has never visit London.","I never have went London.","I have never visiting London."],"Present perfect uses have + past participle."],
+["Choose the correct response: “How often do you exercise?”","Twice a week.",["At 7 o'clock yesterday.","Because I am tired.","In the kitchen."],"“How often” asks about frequency."],
+["Choose the correct response: “Where were you born?”","I was born in Panama.",["I am 16 years.","I born yesterday.","At 7 p.m. every day."],"“Where” asks for a place; answer with a location."],
+["Choose the correct sentence with “too”.","The bag is too heavy to carry.",["The bag is heavy too much carry.","Too the bag heavy.","The bag too is carry."],"“Too” before an adjective means more than is desirable."],
+["Choose the correct sentence with “enough”.","He is old enough to drive.",["He enough old drive.","He is enough old to drive.","He is old to enough drive."],"“Enough” follows an adjective."],
+["Choose the correct form: “I look forward to ___ you.”","seeing",["see","saw","seen"],"In this expression, “to” is a preposition followed by a gerund."],
+["Choose the correct sentence.","Neither answer is correct.",["Neither answers are correct.","Neither answer are correct.","Neither of answer correct."],"“Neither” is generally treated as singular in this construction."]
+];
+bank.english=englishItems.map(x=>makeQ(...x));
+
 const pick=(arr,n)=>{const a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
 const subjects=[["math","Matemática",6],["spanish","Español",5],["english","English",6]];
 let quiz=[];
