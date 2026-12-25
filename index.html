@@ -1,119 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Examen diagnóstico · Ingreso a 10.º</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Práctica dinámica · Ingreso a 10.º</title>
 <style>
-:root{--navy:#101b35;--blue:#3157a4;--violet:#7465b8;--ink:#20283a;--muted:#68738a;--line:#e4e8f0;--bg:#f4f6fb;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial}
-header{background:linear-gradient(125deg,#101b35,#263d70);color:white;padding:32px 18px}
-.wrap{max-width:850px;margin:auto;padding:0 16px}
-.kicker{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:#c6d2f3;font-weight:700}
-h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;margin:8px 0}
-header p{color:#e0e7f8;margin:8px 0 0}
-main{padding:24px 0 60px}.intro,.section,.result{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 18px;box-shadow:0 5px 20px #17284a0a}
-.section h2{font-size:1.2rem;margin:0 0 14px;color:var(--navy);display:flex;align-items:center;gap:9px}
-.tag{font-size:.72rem;background:#edf1fb;color:#304d8a;padding:4px 9px;border-radius:20px}
-.q{padding:16px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0}
-.q p{font-weight:650;margin:0 0 10px}.options{display:grid;gap:8px}
-label.option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
-label.option:has(input:checked){border-color:var(--blue);background:#f1f5ff}
-input[type=radio]{margin-top:5px;accent-color:var(--blue)}
-textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;resize:vertical}
-button{border:0;border-radius:11px;background:var(--blue);color:white;padding:13px 20px;font-weight:700;font-size:1rem;cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.progress{height:8px;background:#e8ecf4;border-radius:9px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:#5878c5;transition:width .2s}
-.small{font-size:.9rem;color:var(--muted)}.result h2{margin-top:0}.score{font-size:2.2rem;font-weight:800;color:var(--blue)}
-.review{padding:10px 0;border-top:1px solid var(--line)}.correct{color:#18794e}.wrong{color:#b42318}
-footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px}
+:root{--navy:#101b35;--blue:#2563eb;--violet:#7357d8;--ink:#182238;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#101b35,#243b68);color:white;padding:28px 18px}
+.wrap{max-width:850px;margin:auto;padding:0 16px}h1{font-size:clamp(1.5rem,5vw,2.15rem);line-height:1.2;margin:4px 0 8px}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;color:#c7d2fe}.sub{color:#dbeafe;margin:0}
+main{padding:22px 0 48px}.intro,.section,.result{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:0 5px 18px #15294a0a}
+.progress{height:9px;background:#e8edf6;border-radius:99px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--violet))}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.9rem}
+h2{font-size:1.2rem;margin:0 0 12px}.question{padding:14px 0;border-top:1px solid var(--line)}.question:first-of-type{border-top:0}
+.prompt{font-weight:650;margin:0 0 10px}.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:10px 12px;border-radius:11px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--blue);background:#eff6ff}.opt input{margin-top:5px;accent-color:var(--blue)}
+button{border:0;border-radius:11px;background:var(--blue);color:white;padding:13px 18px;font-weight:700;font-size:1rem;cursor:pointer}
+button.secondary{background:#e9eef8;color:#243b68}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.feedback{margin:9px 0 0;padding:10px 12px;border-radius:9px;font-size:.94rem;background:#f1f5f9}
+.correct{background:#ecfdf5;border-left:4px solid #16a34a}.wrong{background:#fff1f2;border-left:4px solid #e11d48}
+.scoregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.score{background:#f5f7fb;border-radius:12px;padding:12px;text-align:center}.score strong{display:block;font-size:1.45rem}
+small,.muted{color:var(--muted)}textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+.hidden{display:none}.pill{display:inline-block;border-radius:99px;background:#e9edff;color:#3545a0;padding:3px 9px;font-size:.8rem}
+@media(max-width:540px){.scoregrid{grid-template-columns:1fr}.meta{display:block}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="kicker">Prueba de preparación · 2027</div><h1>Examen diagnóstico de ingreso a 10.º</h1><p>Matemática · Español · English</p></div></header>
+<header><div class="wrap"><div class="eyebrow">Preparación para 2027</div><h1>Examen de práctica de ingreso a 10.º</h1><p class="sub">Matemática · Español · English</p></div></header>
 <main class="wrap">
-<div class="intro">
-<strong>Instrucciones</strong>
-<p>Responde las 17 preguntas. Selecciona una opción por pregunta. Al finalizar, pulsa <b>Corregir examen</b> para ver tu puntuación y las explicaciones. La actividad oral de inglés se revisa por separado.</p>
-<div class="progress"><div class="bar" id="bar"></div></div><div class="small" id="counter">0 de 17 respuestas completadas</div>
-</div>
-<form id="exam">
-<section class="section"><h2>Matemática <span class="tag">6 preguntas</span></h2>
-<div class="q"><p>1. Resuelve: 18 + 6 × (12 − 8) ÷ 2</p><div class="options">
-<label class="option"><input type="radio" name="q1" value="30">30</label><label class="option"><input type="radio" name="q1" value="24">24</label><label class="option"><input type="radio" name="q1" value="36">36</label><label class="option"><input type="radio" name="q1" value="48">48</label></div></div>
-<div class="q"><p>2. ¿Cuál es el resultado de 2/3 + 1/4?</p><div class="options">
-<label class="option"><input type="radio" name="q2" value="3/7">3/7</label><label class="option"><input type="radio" name="q2" value="11/12">11/12</label><label class="option"><input type="radio" name="q2" value="2/12">2/12</label><label class="option"><input type="radio" name="q2" value="1">1</label></div></div>
-<div class="q"><p>3. Un artículo cuesta B/.80 y tiene 25% de descuento. ¿Cuánto se descuenta?</p><div class="options">
-<label class="option"><input type="radio" name="q3" value="10">B/.10</label><label class="option"><input type="radio" name="q3" value="15">B/.15</label><label class="option"><input type="radio" name="q3" value="20">B/.20</label><label class="option"><input type="radio" name="q3" value="25">B/.25</label></div></div>
-<div class="q"><p>4. Simplifica: 3x + 5x − 2x</p><div class="options">
-<label class="option"><input type="radio" name="q4" value="6x">6x</label><label class="option"><input type="radio" name="q4" value="10x">10x</label><label class="option"><input type="radio" name="q4" value="6x2">6x²</label><label class="option"><input type="radio" name="q4" value="x">x</label></div></div>
-<div class="q"><p>5. Resuelve la ecuación: 3x + 5 = 20</p><div class="options">
-<label class="option"><input type="radio" name="q5" value="3">x = 3</label><label class="option"><input type="radio" name="q5" value="5">x = 5</label><label class="option"><input type="radio" name="q5" value="8">x = 8</label><label class="option"><input type="radio" name="q5" value="15">x = 15</label></div></div>
-<div class="q"><p>6. Un triángulo rectángulo tiene catetos de 3 cm y 4 cm. ¿Cuánto mide la hipotenusa?</p><div class="options">
-<label class="option"><input type="radio" name="q6" value="5">5 cm</label><label class="option"><input type="radio" name="q6" value="6">6 cm</label><label class="option"><input type="radio" name="q6" value="7">7 cm</label><label class="option"><input type="radio" name="q6" value="12">12 cm</label></div></div>
+<section class="intro">
+<strong>Un examen diferente cada vez</strong>
+<p>En cada entrada se seleccionan al azar 6 preguntas de Matemática, 5 de Español y 6 de Inglés. Las preguntas no se repiten dentro del mismo intento. Recarga la página para generar una práctica nueva.</p>
+<div class="meta"><span id="count">0 de 17 respuestas</span><span class="pill">17 preguntas por intento</span></div><div class="progress"><div class="bar" id="bar"></div></div>
 </section>
-<section class="section"><h2>Español <span class="tag">5 preguntas</span></h2>
-<div class="q"><p>Lee el texto: “La educación permite adquirir conocimientos y desarrollar habilidades para participar de manera responsable en la sociedad. Además, ayuda a las personas a tomar decisiones informadas y a construir mejores oportunidades para su futuro”.<br><br>7. ¿Cuál es la idea principal del texto?</p><div class="options">
-<label class="option"><input type="radio" name="q7" value="a">La educación solo sirve para conseguir empleo.</label><label class="option"><input type="radio" name="q7" value="b">La educación contribuye al desarrollo personal y social.</label><label class="option"><input type="radio" name="q7" value="c">Todas las personas estudian de la misma manera.</label><label class="option"><input type="radio" name="q7" value="d">La sociedad no necesita educación.</label></div></div>
-<div class="q"><p>8. ¿Cuál de estas expresiones presenta una opinión?</p><div class="options">
-<label class="option"><input type="radio" name="q8" value="a">La escuela abre sus puertas a las 7:00 a. m.</label><label class="option"><input type="radio" name="q8" value="b">El libro tiene 120 páginas.</label><label class="option"><input type="radio" name="q8" value="c">La lectura es la actividad más enriquecedora.</label><label class="option"><input type="radio" name="q8" value="d">El examen se realizará en enero.</label></div></div>
-<div class="q"><p>9. ¿Cuál es una oración compuesta coordinada?</p><div class="options">
-<label class="option"><input type="radio" name="q9" value="a">María estudia y Pedro trabaja.</label><label class="option"><input type="radio" name="q9" value="b">El estudiante aplicado.</label><label class="option"><input type="radio" name="q9" value="c">Cuando llegue, te llamaré.</label><label class="option"><input type="radio" name="q9" value="d">La casa grande.</label></div></div>
-<div class="q"><p>10. Completa correctamente: «Espero que ___ me ___ la respuesta».</p><div class="options">
-<label class="option"><input type="radio" name="q10" value="a">tu / de</label><label class="option"><input type="radio" name="q10" value="b">tú / dé</label><label class="option"><input type="radio" name="q10" value="c">tu / dé</label><label class="option"><input type="radio" name="q10" value="d">tú / de</label></div></div>
-<div class="q"><p>11. ¿Quién escribió Don Quijote de la Mancha?</p><div class="options">
-<label class="option"><input type="radio" name="q11" value="a">Federico García Lorca</label><label class="option"><input type="radio" name="q11" value="b">Miguel de Cervantes</label><label class="option"><input type="radio" name="q11" value="c">Lope de Vega</label><label class="option"><input type="radio" name="q11" value="d">Pablo Neruda</label></div></div>
+<div id="exam"></div>
+<section class="section">
+<h2>English speaking · Actividad oral</h2>
+<p><strong>Topic: “My Future Goals”</strong></p><p>Speak for about one minute. Talk about your future profession, why education is important, and what you are doing to achieve your goals.</p>
+<label for="oral">Escribe aquí tus ideas o lo que dijiste para recibir orientación:</label><textarea id="oral" placeholder="My future goal is..."></textarea>
 </section>
-<section class="section"><h2>English <span class="tag">6 questions</span></h2>
-<div class="q"><p>Read: “Education helps people develop knowledge and skills. It prepares students to solve problems, communicate with others, and make responsible decisions. Learning is a lifelong process that creates opportunities.”<br><br>12. What is the main idea of the passage?</p><div class="options">
-<label class="option"><input type="radio" name="q12" value="a">Education is only important for children.</label><label class="option"><input type="radio" name="q12" value="b">Education develops skills and creates opportunities.</label><label class="option"><input type="radio" name="q12" value="c">Learning should stop after school.</label><label class="option"><input type="radio" name="q12" value="d">Students should avoid solving problems.</label></div></div>
-<div class="q"><p>13. Identify the adjective: “She is a responsible student.”</p><div class="options">
-<label class="option"><input type="radio" name="q13" value="a">She</label><label class="option"><input type="radio" name="q13" value="b">is</label><label class="option"><input type="radio" name="q13" value="c">responsible</label><label class="option"><input type="radio" name="q13" value="d">student</label></div></div>
-<div class="q"><p>14. Choose the correct sentence.</p><div class="options">
-<label class="option"><input type="radio" name="q14" value="a">He go to school every day.</label><label class="option"><input type="radio" name="q14" value="b">He goes to school every day.</label><label class="option"><input type="radio" name="q14" value="c">He going to school every day.</label><label class="option"><input type="radio" name="q14" value="d">He gone to school every day.</label></div></div>
-<div class="q"><p>15. Complete the sentence: “Yesterday, I ___ my homework.”</p><div class="options">
-<label class="option"><input type="radio" name="q15" value="a">do</label><label class="option"><input type="radio" name="q15" value="b">does</label><label class="option"><input type="radio" name="q15" value="c">did</label><label class="option"><input type="radio" name="q15" value="d">doing</label></div></div>
-<div class="q"><p>16. “This book belongs to Mary. It is ___.”</p><div class="options">
-<label class="option"><input type="radio" name="q16" value="a">her</label><label class="option"><input type="radio" name="q16" value="b">hers</label><label class="option"><input type="radio" name="q16" value="c">she</label><label class="option"><input type="radio" name="q16" value="d">herself</label></div></div>
-<div class="q"><p>17. Choose the best conjunction: “I studied hard ___ I wanted to pass the exam.”</p><div class="options">
-<label class="option"><input type="radio" name="q17" value="a">because</label><label class="option"><input type="radio" name="q17" value="b">but</label><label class="option"><input type="radio" name="q17" value="c">or</label><label class="option"><input type="radio" name="q17" value="d">although</label></div></div>
-</section>
-<section class="section"><h2>English speaking <span class="tag">Actividad oral</span></h2>
-<p><b>Topic: “My Future Goals”</b></p><p>Speak for about one minute. Talk about your future profession, why education is important, and what you are doing to achieve your goals.</p>
-<label for="speech" class="small">Puedes escribir aquí lo que dijiste o las ideas principales para recibir retroalimentación:</label>
-<textarea id="speech" placeholder="My name is... In the future, I would like to..."></textarea>
-</section>
-<div class="intro"><div class="actions"><button type="button" id="grade" disabled>Corregir examen</button><span class="small" id="status">Contesta todas las preguntas para habilitar la corrección.</span></div></div>
-</form>
-<div id="result" class="result" hidden aria-live="polite"></div>
+<div class="actions"><button id="grade" disabled>Corregir examen</button><button class="secondary" onclick="location.reload()">Generar otro examen</button></div>
+<section id="results" class="result hidden" aria-live="polite"></section>
 </main>
-<footer>Práctica diagnóstica de preparación · Ingreso a 10.º · 2027</footer>
 <script>
-const answers={q1:"30",q2:"11/12",q3:"20",q4:"6x",q5:"5",q6:"5",q7:"b",q8:"c",q9:"a",q10:"b",q11:"b",q12:"b",q13:"c",q14:"b",q15:"c",q16:"b",q17:"a"};
-const explanations={
-q1:"Primero el paréntesis: 12−8=4. Luego multiplicación y división de izquierda a derecha: 6×4÷2=12. Finalmente 18+12=30.",
-q2:"Busca denominador común 12: 2/3=8/12 y 1/4=3/12; la suma es 11/12.",
-q3:"25% de 80 = 0.25×80 = B/.20.",
-q4:"Se suman los coeficientes: 3+5−2=6; queda 6x.",
-q5:"3x=20−5=15; x=5.",
-q6:"Por Pitágoras: √(3²+4²)=√25=5 cm.",
-q7:"El texto presenta la educación como desarrollo de la persona y aporte a la sociedad.",
-q8:"“La más enriquecedora” expresa una valoración, no un dato verificable.",
-q9:"Son dos proposiciones independientes unidas por la conjunción coordinante “y”.",
-q10:"“Tú” es pronombre personal y “dé” es forma del verbo dar.",
-q11:"Miguel de Cervantes escribió Don Quijote de la Mancha.",
-q12:"The passage explains how education builds knowledge and skills and creates opportunities.",
-q13:"“Responsible” describes the noun “student”, so it is an adjective.",
-q14:"With he/she/it in the present simple, the verb takes -s: goes.",
-q15:"“Yesterday” indicates the simple past; the past form of do is did.",
-q16:"“Hers” is the possessive pronoun used without a following noun.",
-q17:"“Because” introduces the reason for studying hard."
+const bank = {
+math: [
+["Resuelve: 36 ÷ 6 + 4 × 3.",["18","20","24","30"],0,"Primero división y multiplicación: 6 + 12 = 18."],
+["Calcula: 5/6 − 1/3.",["1/2","4/3","2/3","1/6"],0,"Convierte 1/3 en 2/6: 5/6 − 2/6 = 3/6 = 1/2."],
+["¿Cuál es el 15% de B/.200?",["B/.15","B/.20","B/.30","B/.35"],2,"0.15 × 200 = 30."],
+["Simplifica: 7a − 3a + 2a.",["6a","12a","6a²","2a"],0,"Se combinan términos semejantes: 7 − 3 + 2 = 6."],
+["Resuelve: 4x − 7 = 13.",["x = 4","x = 5","x = 6","x = 7"],1,"Suma 7: 4x = 20; divide entre 4: x = 5."],
+["Un triángulo tiene ángulos de 45° y 65°. ¿Cuánto mide el tercero?",["60°","70°","80°","90°"],1,"Los ángulos interiores suman 180°: 180 − 45 − 65 = 70°."],
+["¿Cuál es el MCD de 24 y 36?",["6","8","12","18"],2,"12 es el mayor número que divide exactamente a ambos."],
+["Si 3 cuadernos cuestan B/.4.50, ¿cuánto cuestan 5 al mismo precio unitario?",["B/.6.50","B/.7.00","B/.7.50","B/.8.00"],2,"Cada cuaderno cuesta 4.50 ÷ 3 = 1.50; cinco cuestan 7.50."],
+["Desarrolla: (x + 3)(x + 2).",["x² + 5x + 6","x² + 6x + 5","x² + x + 6","x² + 5"],0,"Multiplica cada término: x² + 2x + 3x + 6."],
+["¿Cuál es la media de 4, 6, 8 y 10?",["6","7","8","9"],1,"La suma es 28; 28 ÷ 4 = 7."],
+["Un rectángulo mide 9 cm por 4 cm. ¿Cuál es su área?",["13 cm²","26 cm²","36 cm²","40 cm²"],2,"Área = largo × ancho = 9 × 4 = 36 cm²."],
+["¿Cuál es el resultado de 2³ × 2²?",["2⁵ = 32","2⁶ = 64","2 = 2","2¹ = 2"],0,"Al multiplicar potencias de igual base se suman exponentes: 3 + 2 = 5."]
+],
+spanish: [
+["¿Cuál oración expresa una opinión?",["El agua hierve cerca de 100 °C al nivel del mar.","La biblioteca abre a las ocho.","Leer novelas es la mejor forma de aprender.","El libro tiene 150 páginas."],2,"“La mejor forma” expresa una valoración personal."],
+["Identifica el sujeto en: “Los estudiantes prepararon el proyecto”.",["prepararon","el proyecto","Los estudiantes","proyecto"],2,"Los estudiantes realizan la acción; son el sujeto."],
+["¿Cuál es una oración subordinada?",["Ana canta y Luis baila.","Llegaré cuando termine la clase.","Pedro estudia; María trabaja.","El cielo está despejado."],1,"“Cuando termine la clase” depende de la oración principal."],
+["Selecciona la forma correcta.",["Espero de que vengas.","Espero que vengas.","Espero que de vengas.","Espero a que de vengas."],1,"El verbo esperar no exige la preposición “de” en esta construcción."],
+["¿Quién es el autor de La vida es sueño?",["Miguel de Cervantes","Calderón de la Barca","Lope de Vega","Gustavo Adolfo Bécquer"],1,"La vida es sueño es una obra teatral de Pedro Calderón de la Barca."],
+["¿Qué caracteriza principalmente al Cantar de gesta?",["Relata hazañas heroicas.","Expone resultados científicos.","Presenta instrucciones culinarias.","Describe únicamente sentimientos íntimos."],0,"El cantar de gesta narra hechos y hazañas de héroes."],
+["¿Cuál palabra lleva tilde diacrítica?",["mesa","árbol","tú","canción"],2,"“Tú” lleva tilde para distinguir el pronombre del posesivo “tu”."],
+["¿Qué conector expresa una consecuencia?",["sin embargo","por lo tanto","aunque","mientras"],1,"“Por lo tanto” introduce una consecuencia o conclusión."],
+["En un texto argumentativo, la tesis es:",["la idea central que se defiende","un dato sin relación","la lista de personajes","el título obligatorio"],0,"La tesis expresa la postura principal que el autor busca defender."],
+["¿En qué periodo se desarrolla el Renacimiento?",["Edad Media tardía y comienzos de la Edad Moderna","Antigüedad clásica exclusivamente","Siglo XX","Edad Contemporánea"],0,"El Renacimiento se desarrolla en Europa desde finales de la Edad Media y durante la Edad Moderna temprana."],
+["¿Cuál oración está correctamente puntuada?",["Vamos a comer niños.","Vamos a comer, niños.","Vamos, a comer niños.","Vamos a, comer niños."],1,"La coma vocativa separa el nombre de las personas a quienes se habla."],
+["¿Qué es una inferencia al leer?",["Copiar una frase literalmente","Deducir información a partir de pistas del texto","Contar los párrafos","Buscar palabras por orden alfabético"],1,"Inferir es obtener una conclusión razonable usando pistas y conocimientos previos."]
+],
+english: [
+["Choose the correct sentence.",["She don't like music.","She doesn't likes music.","She doesn't like music.","She not like music."],2,"With does not, the main verb stays in its base form: like."],
+["Complete: “They ___ football yesterday.”",["play","plays","played","playing"],2,"Yesterday indicates the simple past; the past form is played."],
+["Choose the present perfect form.",["I have finished my homework.","I has finish my homework.","I am finish my homework.","I finished have my homework."],0,"Present perfect uses have/has + past participle."],
+["Identify the adverb: “He speaks slowly.”",["He","speaks","slowly","none"],2,"Slowly describes how he speaks, so it is an adverb."],
+["Complete: “If it rains, we ___ at home.”",["stay","will stayed","will stay","staying"],2,"The first conditional uses present simple in the if-clause and will + base verb in the result."],
+["Choose the correct pronoun: “This pencil is ___.”",["my","mine","me","I"],1,"Mine is a possessive pronoun and can stand alone."],
+["Choose the correct past continuous sentence.",["I was reading when you called.","I were reading when you called.","I was read when you called.","I reading when you called."],0,"Past continuous uses was/were + verb-ing."],
+["What is the main idea? “Regular exercise strengthens the body, improves mood, and supports good health.”",["Exercise has several health benefits.","Exercise is only for athletes.","Mood cannot change.","Health depends only on sleep."],0,"The sentence lists several benefits, which form its main idea."],
+["Choose the correct conjunction: “I was tired, ___ I finished my work.”",["because","but","or","so that"],1,"But connects contrasting ideas."],
+["Complete: “She ___ English for three years.”",["studies","has studied","study","is study"],1,"For a period continuing to the present, present perfect is appropriate."],
+["Choose the correct comparative.",["more tall","taller","tallest than","most taller"],1,"Short adjectives commonly form the comparative with -er."],
+["Which sentence is a question?",["You are ready.","Are you ready?","You are ready!","Being ready."],1,"An interrogative sentence asks something and ends with a question mark."]
+]
 };
-const form=document.getElementById("exam"),grade=document.getElementById("grade");
-function update(){let n=0;for(let i=1;i<=17;i++)if(form.querySelector(`input[name=q${i}]:checked`))n++;document.getElementById("counter").textContent=`${n} de 17 respuestas completadas`;document.getElementById("bar").style.width=(n/17*100)+"%";grade.disabled=n!==17;document.getElementById("status").textContent=n===17?"¡Listo! Ya puedes corregir el examen.":"Contesta todas las preguntas para habilitar la corrección."}
-form.addEventListener("change",update);
-grade.addEventListener("click",()=>{let total=0,groups={Matemática:0,Español:0,English:0};let ranges=[["Matemática",1,6],["Español",7,11],["English",12,17]];let out="";for(let i=1;i<=17;i++){let chosen=form.querySelector(`input[name=q${i}]:checked`).value;let ok=chosen===answers["q"+i];if(ok){total++;let g=i<=6?"Matemática":i<=11?"Español":"English";groups[g]++;}out+=`<div class="review"><b>${i}. </b><span class="${ok?"correct":"wrong"}">${ok?"Correcta":"Incorrecta"}</span><div class="small">${explanations["q"+i]}</div></div>`;}
-let oral=document.getElementById("speech").value.trim();let html=`<h2>Resultado del diagnóstico</h2><div class="score">${total}/17</div><p>${Math.round(total/17*100)}% de respuestas correctas</p><ul>${ranges.map(([g])=>`<li><b>${g}:</b> ${groups[g]}/${g==="Matemática"?6:g==="Español"?5:6}</li>`).join("")}</ul><h3>Revisión y explicaciones</h3>${out}<h3>Speaking: My Future Goals</h3><p class="small">${oral? "Se recibió tu texto o tus ideas. La expresión oral, pronunciación y fluidez deben evaluarse escuchando la intervención.": "No se añadió una transcripción. Practica hablando durante aproximadamente un minuto."}</p><button type="button" onclick="window.print()">Imprimir resultados</button>`;
-let el=document.getElementById("result");el.innerHTML=html;el.hidden=false;el.scrollIntoView({behavior:"smooth"});grade.disabled=true;});
+const pick=(arr,n)=>{const a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
+const subjects=[["math","Matemática",6],["spanish","Español",5],["english","English",6]];
+let quiz=[];
+subjects.forEach(([key,name,n])=>pick(bank[key],n).forEach((q,i)=>quiz.push({subject:key,name,prompt:q[0],options:q[1],answer:q[2],explain:q[3],id:key+i})));
+let completed=false;
+function render(){
+ const root=document.getElementById("exam");root.innerHTML="";
+ subjects.forEach(([key,name,n])=>{
+  const sec=document.createElement("section");sec.className="section";sec.innerHTML=`<h2>${name} <small>${n} preguntas</small></h2>`;
+  quiz.filter(q=>q.subject===key).forEach((q,i)=>{
+   const item=document.createElement("div");item.className="question";item.innerHTML=`<p class="prompt">${i+1}. ${q.prompt}</p><div class="opts"></div><div class="feedback hidden" id="fb-${q.id}"></div>`;
+   const opts=item.querySelector(".opts");
+   q.options.forEach((label,j)=>{const lab=document.createElement("label");lab.className="opt";lab.innerHTML=`<input type="radio" name="${q.id}" value="${j}"><span>${String.fromCharCode(65+j)}. ${label}</span>`;opts.appendChild(lab)});
+   sec.appendChild(item);
+  });root.appendChild(sec);
+ });
+ document.querySelectorAll('input[type="radio"]').forEach(x=>x.addEventListener("change",update));
+ update();
+}
+function update(){let n=quiz.filter(q=>document.querySelector(`input[name="${q.id}"]:checked`)).length;document.getElementById("count").textContent=`${n} de 17 respuestas`;document.getElementById("bar").style.width=(n/17*100)+"%";document.getElementById("grade").disabled=n!==17||completed}
+document.getElementById("grade").addEventListener("click",()=>{
+ if(completed)return;completed=true;let totals={math:[0,0],spanish:[0,0],english:[0,0]};
+ quiz.forEach(q=>{let chosen=Number(document.querySelector(`input[name="${q.id}"]:checked`).value);totals[q.subject][1]++;let ok=chosen===q.answer;if(ok)totals[q.subject][0]++;let fb=document.getElementById("fb-"+q.id);fb.className="feedback "+(ok?"correct":"wrong");fb.textContent=(ok?"¡Bien! ":"Revisa esta respuesta. ")+q.explain;fb.classList.remove("hidden");document.querySelectorAll(`input[name="${q.id}"]`).forEach(x=>x.disabled=true)});
+ let total=Object.values(totals).reduce((s,x)=>s+x[0],0),pct=Math.round(total/17*100);
+ let res=document.getElementById("results");res.classList.remove("hidden");
+ res.innerHTML=`<h2>Resultado de tu práctica</h2><p><strong>${total} de 17 correctas · ${pct}%</strong></p><div class="scoregrid">${subjects.map(([k,n])=>`<div class="score"><small>${n}</small><strong>${totals[k][0]}/${totals[k][1]}</strong></div>`).join("")}</div><p>${pct>=85?"¡Muy buen trabajo! Sigue practicando para consolidar.":pct>=65?"Buen avance. Repasa las preguntas marcadas y vuelve a intentarlo.":"Usa las explicaciones para repasar y genera otro examen; cada intento será diferente."}</p><p><strong>Práctica oral:</strong> ${document.getElementById("oral").value.trim()?"Se guardó tu texto en esta pantalla; revísalo y practica pronunciación y fluidez.":"No escribiste una respuesta oral. Practica el tema durante un minuto."}</p><button onclick="location.reload()">Hacer otro examen diferente</button>`;
+ res.scrollIntoView({behavior:"smooth"});
+});
+render();
 </script>
 </body></html>
